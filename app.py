@@ -17,8 +17,6 @@ def get_db_connection():
 @app.route('/')
 def home():
     return render_template('home.html')
-    @app.route('/')
-def home():
     cursor = db.cursor(dictionary=True)
 
     cursor.execute("SELECT COUNT(*) AS count FROM donors")
@@ -208,6 +206,8 @@ def delete_match(match_id):
 # ---------- RUN APP ----------
 import os
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+import os
+
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 5000))  # Render gives a PORT env variable
+    app.run(host="0.0.0.0", port=port)
