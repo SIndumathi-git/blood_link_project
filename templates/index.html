@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donors List</title>
+</head>
+<body>
+    <h1>Donors</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <!-- Replace these with your actual column names -->
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+        {% for donor in donors %}
+        <tr>
+            <td>{{ donor.id }}</td>
+            <td>{{ donor.name }}</td>
+            <td>{{ donor.email }}</td>
+            <td>{{ donor.phone }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% if success %}
+    <p style="color: green; font-weight: bold;">Thank you! Match added successfully.</p>
+{% endif %}
+ 
+{% if success %}
+    <p style="color: green;">Thank you! Match added successfully.</p>
+{% endif %}
+
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Match</h2>
+<form method="post" style="max-width:400px; margin:auto;">
+    <label>Donor:</label><br>
+    <select name="donor_id" required>
+        {% for donor in donors %}
+            <option value="{{ donor.Donor_id }}">{{ donor.Name }} ({{ donor.Blood_group }})</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Recipient:</label><br>
+    <select name="request_id" required>
+        {% for recipient in recipients %}
+            <option value="{{ recipient.Request_id }}">{{ recipient.Recipient_name }} ({{ recipient.Blood_group }})</option>
+        {% endfor %}
+    </select><br><br>
+
+    <input type="submit" value="Add Match">
+</form>
+{% endblock %}
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border: 1px solid #c3e6cb;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
