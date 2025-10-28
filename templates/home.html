@@ -1,48 +1,54 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Blood Link Dashboard</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px;
-            background-color: #f8f8f8;
-        }
-        h1 {
-            color: #b30000;
-        }
-        .button-container {
-            margin-top: 30px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 15px 25px;
-            margin: 10px;
-            font-size: 18px;
-            color: white;
-            background-color: #b30000;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .btn:hover {
-            background-color: #ff1a1a;
-        }
-    </style>
-</head>
-<body>
-    <h1>Welcome to Blood Link</h1>
-    <p>Click below to manage donors, recipients, and matches</p>
+{% extends "base.html" %}
+{% block content %}
 
-    <div class="button-container">
-        <a class="btn" href="/donors">View Donors</a>
-        <a class="btn" href="/add_donor">Add Donor</a>
-        <a class="btn" href="/recipients">View Recipients</a>
-        <a class="btn" href="/add_recipient">Add Recipient</a>
-        <a class="btn" href="/matches">View Matches</a>
-        <a class="btn" href="/add_match">Add Match</a>
+<section class="intro">
+    <img src="{{ url_for('static', filename='blood_drop.png') }}" alt="Blood Drop" class="hero-img">
+    <h2>Welcome to <span style="color:#b30000;">Blood Link</span></h2>
+    <p>
+        Every drop counts — and every life matters.  
+        Blood Link is a simple and powerful platform that connects donors and recipients with ease.  
+        Join us in building a compassionate community that saves lives every single day.
+    </p>
+    <div style="margin-top: 25px;">
+        <a href="/add_donor" class="btn">Become a Donor</a>
+        <a href="/recipients" class="btn secondary">Find a Match</a>
     </div>
-</body>
-</html>
+</section>
+
+<section class="stats">
+    <h2>Our Lifesaving Impact</h2>
+    <div class="stat-cards">
+        <div class="stat">
+            <h3>{{ donor_count }}</h3>
+            <p>Registered Donors</p>
+        </div>
+        <div class="stat">
+            <h3>{{ recipient_count }}</h3>
+            <p>Recipients Supported</p>
+        </div>
+        <div class="stat">
+            <h3>{{ match_count }}</h3>
+            <p>Successful Matches</p>
+        </div>
+    </div>
+</section>
+
+<section class="actions">
+    <h2>How It Works</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>1️⃣ Register</h3>
+            <p>Sign up as a donor or recipient in just a few clicks. Your details help connect lives.</p>
+        </div>
+        <div class="card">
+            <h3>2️⃣ Match</h3>
+            <p>Our system matches compatible donors and recipients by blood group and location.</p>
+        </div>
+        <div class="card">
+            <h3>3️⃣ Save</h3>
+            <p>Every donation helps save lives and strengthen our community of care and hope.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

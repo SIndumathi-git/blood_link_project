@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
+
 <h2>Add Recipient</h2>
-<form method="post" style="max-width:400px; margin:auto;">
+
+<form method="post" style="max-width:400px; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
     <label>Name:</label><br>
-    <input type="text" name="name" required><br><br>
+    <input type="text" name="name" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
 
     <label>Blood Group:</label><br>
-    <select name="blood_group" required>
+    <select name="blood_group" required style="width:100%; padding:8px; margin-top:5px;">
+        <option value="" disabled selected>Select Blood Group</option>
         <option>A+</option><option>A-</option>
         <option>B+</option><option>B-</option>
         <option>AB+</option><option>AB-</option>
@@ -14,11 +17,13 @@
     </select><br><br>
 
     <label>City ID:</label><br>
-    <input type="number" name="city_id" required><br><br>
+    <input type="number" name="city_id" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
 
     <label>Contact:</label><br>
-    <input type="text" name="contact" required><br><br>
+    <input type="text" name="contact" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
 
-    <input type="submit" value="Add Recipient">
+    <input type="submit" value="Add Recipient" 
+           style="background-color:#b30000; color:white; border:none; padding:10px 15px; border-radius:5px; width:100%; cursor:pointer; font-weight:bold;">
 </form>
+
 {% endblock %}

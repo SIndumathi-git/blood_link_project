@@ -1,36 +1,239 @@
-/* static/style.css */
+/* ============================
+   BLOOD LINK FINAL STYLESHEET
+   ============================ */
+
+/* ---------- GENERAL ---------- */
 body {
-  font-family: Arial, sans-serif;
-  margin: 24px;
-  background: #fafafa;
-  color: #222;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff5f5;
+  color: #333;
+  line-height: 1.6;
 }
 
-nav { margin-bottom: 18px; }
-nav a { margin-right: 12px; color:#b30000; text-decoration:none; font-weight:600; }
-nav a:hover { text-decoration:underline; }
+/* ---------- NAVIGATION ---------- */
+nav {
+  background: #b30000;
+  padding: 14px 24px;
+  text-align: center;
+}
 
-h1, h2 { color: #b30000; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
 
+nav a:hover {
+  color: #ffe6e6;
+  text-decoration: underline;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: linear-gradient(90deg, #b30000, #ff4d4d);
+  color: white;
+  text-align: center;
+  padding: 60px 20px 50px 20px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+  font-size: 40px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ---------- INTRO SECTION ---------- */
+.intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 50px auto 40px auto;
+  padding: 0 20px;
+}
+
+.intro .hero-img {
+  width: 130px;
+  margin-bottom: 25px;
+}
+
+.intro p {
+  font-size: 17px;
+  color: #444;
+  line-height: 1.7;
+}
+
+/* ---------- ACTION CARDS ---------- */
+.actions {
+  background: #fff;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.actions h2 {
+  color: #b30000;
+  margin-bottom: 35px;
+  font-size: 28px;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  padding: 24px;
+  width: 280px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  color: #b30000;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+/* ---------- BUTTONS ---------- */
 .btn {
-  display:inline-block;
-  padding:8px 14px;
-  background:#b30000;
-  color:#fff;
-  border-radius:6px;
-  text-decoration:none;
+  display: inline-block;
+  padding: 10px 16px;
+  background: #b30000;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 6px;
+  transition: 0.3s;
+  border: none;
 }
 
+.btn:hover {
+  background: #ff1a1a;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: #b30000;
+  border: 1px solid #b30000;
+}
+
+.btn.secondary:hover {
+  background: #ffe6e6;
+}
+
+/* ---------- TABLES ---------- */
 table {
-  width:100%;
-  border-collapse:collapse;
-  margin-top:12px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
-th, td {
-  padding:10px;
-  border:1px solid #ddd;
-  text-align:center;
-}
-th { background:#f2f2f2; }
 
-.success { background:#d4edda; color:#155724; padding:10px; border:1px solid #c3e6cb; border-radius:6px; margin-bottom:12px; }
+th, td {
+  padding: 12px;
+  border: 1px solid #f2f2f2;
+  text-align: center;
+  font-size: 15px;
+}
+
+th {
+  background: #ffe6e6;
+  color: #b30000;
+  font-weight: 700;
+}
+
+tr:hover {
+  background: #fff8f8;
+}
+
+/* ---------- SUCCESS / ALERT BOXES ---------- */
+.success {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px 16px;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
+}
+
+/* ---------- STATS SECTION ---------- */
+.stats {
+  background: #ffe6e6;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.stats h2 {
+  color: #b30000;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.stat-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+.stat {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 180px;
+}
+
+.stat h3 {
+  color: #b30000;
+  font-size: 30px;
+  margin: 0;
+}
+
+.stat p {
+  font-size: 15px;
+  color: #555;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #b30000;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+footer p {
+  margin: 0;
+}

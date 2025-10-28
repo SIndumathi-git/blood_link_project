@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
+
 <h2>All Recipients</h2>
 
-<a class="btn" href="/add_recipient" style="margin-bottom:20px;">Add New Recipient</a>
+<a class="btn" href="/add_recipient" style="display:inline-block; margin:15px 0; background-color:#b30000; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;">Add New Recipient</a>
 
-<table border="1" cellpadding="10" cellspacing="0" style="width:100%; text-align:center;">
-    <tr>
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; text-align:center; border-collapse: collapse; background-color:white;">
+    <tr style="background-color:#b30000; color:white;">
         <th>ID</th>
         <th>Name</th>
         <th>Blood Group</th>
@@ -21,9 +22,14 @@
         <td>{{ r.City_id }}</td>
         <td>{{ r.Contact }}</td>
         <td>
-            <a href="/delete_recipient/{{ r.Request_id }}" onclick="return confirm('Are you sure?');">Delete</a>
+            <a href="/delete_recipient/{{ r.Request_id }}" style="color:red; text-decoration:none;" onclick="return confirm('Are you sure you want to delete this recipient?');">Delete</a>
         </td>
     </tr>
     {% endfor %}
 </table>
+
+{% if recipients|length == 0 %}
+    <p style="text-align:center; color:gray; margin-top:20px;">No recipients found.</p>
+{% endif %}
+
 {% endblock %}

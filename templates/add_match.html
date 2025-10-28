@@ -1,38 +1,30 @@
-{% if success %}
-    <p style="color: green; font-weight: bold;">Thank you! Match added successfully.</p>
-{% endif %}
- 
-{% if success %}
-    <p style="color: green;">Thank you! Match added successfully.</p>
-{% endif %}
-
-
 {% extends "base.html" %}
 {% block content %}
-<h2>Add Match</h2>
-<form method="post" style="max-width:400px; margin:auto;">
+<h2 style="text-align:center; color:#b30000;">Add Match</h2>
+
+<form method="post" style="max-width:400px; margin:auto; background-color:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
     <label>Donor:</label><br>
-    <select name="donor_id" required>
+    <select name="donor_id" required style="width:100%; padding:8px; margin-bottom:15px;">
         {% for donor in donors %}
             <option value="{{ donor.Donor_id }}">{{ donor.Name }} ({{ donor.Blood_group }})</option>
         {% endfor %}
-    </select><br><br>
+    </select><br>
 
     <label>Recipient:</label><br>
-    <select name="request_id" required>
+    <select name="request_id" required style="width:100%; padding:8px; margin-bottom:15px;">
         {% for recipient in recipients %}
             <option value="{{ recipient.Request_id }}">{{ recipient.Recipient_name }} ({{ recipient.Blood_group }})</option>
         {% endfor %}
-    </select><br><br>
+    </select><br>
 
-    <input type="submit" value="Add Match">
+    <div style="text-align:center;">
+        <input type="submit" value="Add Match" style="background-color:#b30000; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">
+    </div>
 </form>
+
+{% if success %}
+<div class="success" style="max-width:400px; margin:20px auto; text-align:center;">
+    Thank you! Match added successfully.
+</div>
+{% endif %}
 {% endblock %}
-.success {
-    background-color: #d4edda;
-    color: #155724;
-    padding: 10px;
-    border: 1px solid #c3e6cb;
-    margin-bottom: 15px;
-    border-radius: 5px;
-}
